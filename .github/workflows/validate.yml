@@ -1,0 +1,21 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run typecheck
+      - run: bun test
+      - name: Validate examples
+        run: bun run validate
+      - name: Broken fixture must fail
+        run: "! bun run validate test/fixtures/broken.state.json"
+      - name: Render every example
+        run: for f in examples/*.state.json; do echo "== $f"; bun run render "$f"; done
