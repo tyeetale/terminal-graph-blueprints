@@ -1,0 +1,12 @@
+{
+  "nodes": [
+    { "id": "api", "title": "API", "type": "card", "x": 0, "y": 0, "width": 20, "height": 5, "config": { "status": "wip" } },
+    { "id": "api", "title": "API again", "type": "note", "x": 30, "y": 0, "width": 20, "height": 5 },
+    { "id": "db", "title": "Database", "type": "edge", "x": 1.5, "y": 10, "width": 20 },
+    { "id": "uses", "title": "uses", "type": "link", "x": 25, "y": 2, "width": 1, "height": 1, "config": { "from": "api" } }
+  ],
+  "connections": [
+    { "id": "c1", "from": "api", "to": "ghost" },
+    { "id": "c1", "from": "db", "to": "api" }
+  ]
+}

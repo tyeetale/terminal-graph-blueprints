@@ -1,0 +1,196 @@
+{
+  "$schema": "../schema.json",
+  "nodes": [
+    {
+      "id": "title",
+      "title": "terminal-graph-blueprints architecture",
+      "type": "note",
+      "x": 0,
+      "y": 0,
+      "width": 100,
+      "height": 3,
+      "config": {
+        "content": "How the files in this repo depend on each other. The TUI itself lives elsewhere."
+      }
+    },
+    {
+      "id": "schema",
+      "title": "schema.json",
+      "type": "card",
+      "x": 0,
+      "y": 6,
+      "width": 28,
+      "height": 5,
+      "config": {
+        "tags": [
+          "json-schema"
+        ],
+        "content": "JSON Schema draft-07; source of truth"
+      }
+    },
+    {
+      "id": "examples",
+      "title": "examples/*.state.json",
+      "type": "card",
+      "x": 36,
+      "y": 6,
+      "width": 28,
+      "height": 5,
+      "config": {
+        "tags": [
+          "data"
+        ],
+        "content": "Blueprints that must stay valid"
+      }
+    },
+    {
+      "id": "state",
+      "title": ".terminalgraph/state.json",
+      "type": "card",
+      "x": 72,
+      "y": 6,
+      "width": 28,
+      "height": 5,
+      "config": {
+        "tags": [
+          "data"
+        ],
+        "content": "Any canvas on disk"
+      }
+    },
+    {
+      "id": "validate",
+      "title": "src/validate.ts",
+      "type": "card",
+      "x": 18,
+      "y": 18,
+      "width": 28,
+      "height": 5,
+      "config": {
+        "tags": [
+          "bun",
+          "cli"
+        ],
+        "content": "ajv + duplicate id and dangling ref checks"
+      }
+    },
+    {
+      "id": "render",
+      "title": "src/render.ts",
+      "type": "card",
+      "x": 72,
+      "y": 18,
+      "width": 28,
+      "height": 5,
+      "config": {
+        "tags": [
+          "bun",
+          "cli"
+        ],
+        "content": "Box-drawing preview; validates first"
+      }
+    },
+    {
+      "id": "ci",
+      "title": ".github/workflows",
+      "type": "card",
+      "x": 0,
+      "y": 30,
+      "width": 28,
+      "height": 5,
+      "config": {
+        "tags": [
+          "ci"
+        ],
+        "content": "bun test + validate on push/PR"
+      }
+    },
+    {
+      "id": "tests",
+      "title": "test/*.test.ts",
+      "type": "card",
+      "x": 36,
+      "y": 30,
+      "width": 28,
+      "height": 5,
+      "config": {
+        "tags": [
+          "bun"
+        ],
+        "content": "Examples pass, broken fixture fails"
+      }
+    },
+    {
+      "id": "external",
+      "title": "Outside this repo",
+      "type": "group",
+      "x": 108,
+      "y": 4,
+      "width": 32,
+      "height": 9,
+      "zIndex": -1
+    },
+    {
+      "id": "tui",
+      "title": "Terminal Graph TUI",
+      "type": "card",
+      "x": 110,
+      "y": 6,
+      "width": 28,
+      "height": 5,
+      "config": {
+        "status": "paused",
+        "content": "Reads and writes state.json"
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "a1",
+      "from": "schema",
+      "to": "validate",
+      "label": "compiled by"
+    },
+    {
+      "id": "a2",
+      "from": "examples",
+      "to": "validate",
+      "label": "checked by"
+    },
+    {
+      "id": "a3",
+      "from": "render",
+      "to": "validate",
+      "label": "imports"
+    },
+    {
+      "id": "a4",
+      "from": "render",
+      "to": "state",
+      "label": "reads"
+    },
+    {
+      "id": "a5",
+      "from": "tui",
+      "to": "state",
+      "label": "writes"
+    },
+    {
+      "id": "a6",
+      "from": "ci",
+      "to": "validate",
+      "label": "runs"
+    },
+    {
+      "id": "a7",
+      "from": "ci",
+      "to": "tests",
+      "label": "runs"
+    },
+    {
+      "id": "a8",
+      "from": "tests",
+      "to": "validate"
+    }
+  ]
+}

@@ -1,9 +1,15 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/tyeetale/terminal-graph-blueprints/schema.json",
   "title": "TerminalGraphState",
+  "description": "State of a Terminal Graph canvas, stored in .terminalgraph/state.json. Coordinates and sizes are in terminal cells (columns for x/width, rows for y/height).",
   "type": "object",
   "required": ["nodes", "connections"],
   "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Optional pointer to this schema, for editor tooling."
+    },
     "chrome": {
       "type": "object",
       "properties": {
@@ -13,38 +19,100 @@
     },
     "connections": {
       "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["from", "to"],
-        "properties": {
-          "id": { "type": "string" },
-          "from": { "type": "string" },
-          "to": { "type": "string" },
-          "label": { "type": "string" }
-        }
-      }
+      "items": { "$ref": "#/definitions/connection" }
     },
     "nodes": {
       "type": "array",
-      "items": {
-        "type": "object",
-        "required": ["id", "title", "type", "x", "y", "width", "height"],
-        "properties": {
-          "id": { "type": "string" },
-          "title": { "type": "string" },
-          "type": { "type": "string", "enum": ["note", "card", "group", "link"] },
-          "x": { "type": "number" },
-          "y": { "type": "number" },
-          "width": { "type": "number" },
-          "height": { "type": "number" },
-          "zIndex": { "type": "number" },
-          "config": {
-            "type": "object",
-            "properties": {
-              "content": { "type": "string" }
-            }
+      "items": { "$ref": "#/definitions/node" }
+    }
+  },
+  "definitions": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "connection": {
+      "type": "object",
+      "required": ["from", "to"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "from": { "$ref": "#/definitions/id" },
+        "to": { "$ref": "#/definitions/id" },
+        "label": { "type": "string" }
+      }
+    },
+    "node": {
+      "type": "object",
+      "required": ["id", "title", "type", "x", "y", "width", "height"],
+      "properties": {
+        "id": { "$ref": "#/definitions/id" },
+        "title": { "type": "string" },
+        "type": { "type": "string", "enum": ["note", "card", "group", "link"] },
+        "x": { "type": "integer" },
+        "y": { "type": "integer" },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "zIndex": { "type": "number" },
+        "config": { "type": "object" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "note" } } },
+          "then": { "properties": { "config": { "$ref": "#/definitions/noteConfig" } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "card" } } },
+          "then": { "properties": { "config": { "$ref": "#/definitions/cardConfig" } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "group" } } },
+          "then": { "properties": { "config": { "$ref": "#/definitions/groupConfig" } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "link" } } },
+          "then": {
+            "required": ["config"],
+            "properties": { "config": { "$ref": "#/definitions/linkConfig" } }
           }
         }
+      ]
+    },
+    "noteConfig": {
+      "type": "object",
+      "properties": {
+        "content": { "type": "string", "description": "Markdown body, word-wrapped to the node width." }
+      }
+    },
+    "cardConfig": {
+      "type": "object",
+      "properties": {
+        "content": { "type": "string" },
+        "status": {
+          "type": "string",
+          "enum": ["todo", "doing", "blocked", "done", "active", "paused", "archived"]
+        },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "url": { "type": "string", "minLength": 1 }
+      }
+    },
+    "groupConfig": {
+      "type": "object",
+      "properties": {
+        "content": { "type": "string" }
+      }
+    },
+    "linkConfig": {
+      "type": "object",
+      "required": ["from", "to"],
+      "properties": {
+        "content": { "type": "string" },
+        "from": { "$ref": "#/definitions/id" },
+        "to": { "$ref": "#/definitions/id" },
+        "label": { "type": "string" }
       }
     }
   }
