@@ -1,0 +1,188 @@
+{
+  "$schema": "../schema.json",
+  "nodes": [
+    {
+      "id": "board",
+      "title": "terminal-graph-blueprints milestones",
+      "type": "note",
+      "x": 0,
+      "y": 0,
+      "width": 104,
+      "height": 3,
+      "config": {
+        "content": "Kanban-style board for this repo. Mirrors NEXT.md; status lives on each card."
+      }
+    },
+    {
+      "id": "done",
+      "title": "Done",
+      "type": "group",
+      "x": 0,
+      "y": 5,
+      "width": 32,
+      "height": 30,
+      "zIndex": -1
+    },
+    {
+      "id": "m-schema",
+      "title": "JSON Schema v0",
+      "type": "card",
+      "x": 2,
+      "y": 7,
+      "width": 28,
+      "height": 6,
+      "config": {
+        "status": "done",
+        "tags": [
+          "schema"
+        ],
+        "content": "note/card/group/link nodes, connections, chrome"
+      }
+    },
+    {
+      "id": "m-examples",
+      "title": "Example blueprints",
+      "type": "card",
+      "x": 2,
+      "y": 14,
+      "width": 28,
+      "height": 6,
+      "config": {
+        "status": "done",
+        "tags": [
+          "examples"
+        ],
+        "content": "4 realistic state.json files"
+      }
+    },
+    {
+      "id": "m-validator",
+      "title": "Validator CLI",
+      "type": "card",
+      "x": 2,
+      "y": 21,
+      "width": 28,
+      "height": 6,
+      "config": {
+        "status": "done",
+        "tags": [
+          "bun",
+          "ajv"
+        ],
+        "content": "Schema + duplicate id + dangling ref checks"
+      }
+    },
+    {
+      "id": "m-ci",
+      "title": "CI workflow",
+      "type": "card",
+      "x": 2,
+      "y": 28,
+      "width": 28,
+      "height": 6,
+      "config": {
+        "status": "done",
+        "tags": [
+          "ci"
+        ],
+        "content": "bun test + validate on push and PR"
+      }
+    },
+    {
+      "id": "doing",
+      "title": "Doing",
+      "type": "group",
+      "x": 36,
+      "y": 5,
+      "width": 32,
+      "height": 30,
+      "zIndex": -1
+    },
+    {
+      "id": "m-render",
+      "title": "Box renderer",
+      "type": "card",
+      "x": 38,
+      "y": 7,
+      "width": 28,
+      "height": 6,
+      "config": {
+        "status": "doing",
+        "tags": [
+          "bun"
+        ],
+        "content": "Preview any state.json without the TUI"
+      }
+    },
+    {
+      "id": "next",
+      "title": "Next",
+      "type": "group",
+      "x": 72,
+      "y": 5,
+      "width": 32,
+      "height": 30,
+      "zIndex": -1
+    },
+    {
+      "id": "m-version",
+      "title": "Schema version field",
+      "type": "card",
+      "x": 74,
+      "y": 7,
+      "width": 28,
+      "height": 6,
+      "config": {
+        "status": "todo",
+        "tags": [
+          "schema"
+        ],
+        "content": "Let the TUI migrate old canvases"
+      }
+    },
+    {
+      "id": "m-tui",
+      "title": "TUI loads examples",
+      "type": "card",
+      "x": 74,
+      "y": 14,
+      "width": 28,
+      "height": 6,
+      "config": {
+        "status": "blocked",
+        "tags": [
+          "tui"
+        ],
+        "content": "TUI source is not in this workspace"
+      }
+    },
+    {
+      "id": "m-wide",
+      "title": "Wide-char rendering",
+      "type": "card",
+      "x": 74,
+      "y": 21,
+      "width": 28,
+      "height": 6,
+      "config": {
+        "status": "todo",
+        "tags": [
+          "bun"
+        ],
+        "content": "CJK and emoji column widths"
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "dep-1",
+      "from": "m-validator",
+      "to": "m-render"
+    },
+    {
+      "id": "dep-2",
+      "from": "m-render",
+      "to": "m-wide"
+    }
+  ]
+}

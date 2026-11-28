@@ -1,0 +1,286 @@
+{
+  "$schema": "../schema.json",
+  "chrome": {
+    "minimapVisible": true,
+    "sidebarVisible": false
+  },
+  "nodes": [
+    {
+      "id": "readme",
+      "title": "tyeetale repos",
+      "type": "note",
+      "x": 0,
+      "y": 0,
+      "width": 114,
+      "height": 4,
+      "config": {
+        "content": "14 local checkouts grouped by purpose. Tags come from each repo's files; edges are guesses from READMEs."
+      }
+    },
+    {
+      "id": "audio",
+      "title": "Voice & audio",
+      "type": "group",
+      "x": 0,
+      "y": 6,
+      "width": 38,
+      "height": 30,
+      "zIndex": -1
+    },
+    {
+      "id": "ailo",
+      "title": "ailo",
+      "type": "card",
+      "x": 2,
+      "y": 8,
+      "width": 34,
+      "height": 5,
+      "config": {
+        "tags": [
+          "python",
+          "uv"
+        ],
+        "content": "Voice-native AI experiments"
+      }
+    },
+    {
+      "id": "intima",
+      "title": "intima",
+      "type": "card",
+      "x": 2,
+      "y": 15,
+      "width": 34,
+      "height": 5,
+      "config": {
+        "tags": [
+          "backend",
+          "frontend"
+        ],
+        "content": "Generative voice companion lab"
+      }
+    },
+    {
+      "id": "karo",
+      "title": "karo",
+      "type": "card",
+      "x": 2,
+      "y": 22,
+      "width": 34,
+      "height": 5,
+      "config": {
+        "tags": [
+          "python"
+        ],
+        "content": "Find track position from mic audio"
+      }
+    },
+    {
+      "id": "music-scraper",
+      "title": "music-scraper",
+      "type": "card",
+      "x": 2,
+      "y": 29,
+      "width": 34,
+      "height": 5,
+      "config": {
+        "tags": [
+          "python",
+          "cli"
+        ],
+        "content": "Media downloader CLI"
+      }
+    },
+    {
+      "id": "infra",
+      "title": "Tools & infra",
+      "type": "group",
+      "x": 40,
+      "y": 6,
+      "width": 38,
+      "height": 30,
+      "zIndex": -1
+    },
+    {
+      "id": "android-sync",
+      "title": "android-sync",
+      "type": "card",
+      "x": 42,
+      "y": 8,
+      "width": 34,
+      "height": 5,
+      "config": {
+        "tags": [
+          "python",
+          "adb"
+        ],
+        "content": "Export Android tabs to JSON"
+      }
+    },
+    {
+      "id": "vps-config",
+      "title": "vps-config",
+      "type": "card",
+      "x": 42,
+      "y": 15,
+      "width": 34,
+      "height": 5,
+      "config": {
+        "tags": [
+          "ubuntu",
+          "shell"
+        ],
+        "content": "cardinalsite remote dev server"
+      }
+    },
+    {
+      "id": "bedrock-spend-cap",
+      "title": "bedrock-spend-cap",
+      "type": "card",
+      "x": 42,
+      "y": 22,
+      "width": 34,
+      "height": 5,
+      "config": {
+        "tags": [
+          "python",
+          "lambda"
+        ],
+        "content": "AWS Lambda spend guard"
+      }
+    },
+    {
+      "id": "vectorizer",
+      "title": "vectorizer",
+      "type": "card",
+      "x": 42,
+      "y": 29,
+      "width": 34,
+      "height": 5,
+      "config": {
+        "tags": [
+          "python",
+          "uv"
+        ],
+        "content": "input/ to output/ pipeline"
+      }
+    },
+    {
+      "id": "products",
+      "title": "Sites, canvases & journals",
+      "type": "group",
+      "x": 80,
+      "y": 6,
+      "width": 38,
+      "height": 44,
+      "zIndex": -1
+    },
+    {
+      "id": "portfolio",
+      "title": "portfolio-site",
+      "type": "card",
+      "x": 82,
+      "y": 8,
+      "width": 34,
+      "height": 5,
+      "config": {
+        "tags": [
+          "astro",
+          "bun"
+        ],
+        "content": "Personal portfolio site"
+      }
+    },
+    {
+      "id": "terminal-graph",
+      "title": "terminal-graph-blueprints",
+      "type": "card",
+      "x": 82,
+      "y": 15,
+      "width": 34,
+      "height": 5,
+      "config": {
+        "tags": [
+          "json-schema",
+          "bun"
+        ],
+        "content": "Canvas schema + tooling"
+      }
+    },
+    {
+      "id": "compote",
+      "title": "compote",
+      "type": "card",
+      "x": 82,
+      "y": 22,
+      "width": 34,
+      "height": 5,
+      "config": {
+        "tags": [
+          "p5",
+          "strudel"
+        ],
+        "content": "Interactive media arts"
+      }
+    },
+    {
+      "id": "yeetstack",
+      "title": "yeetstack",
+      "type": "card",
+      "x": 82,
+      "y": 29,
+      "width": 34,
+      "height": 5,
+      "config": {
+        "tags": [
+          "skills",
+          "docs"
+        ],
+        "content": "tyee's software kitchen"
+      }
+    },
+    {
+      "id": "zhiz",
+      "title": "zhiz",
+      "type": "card",
+      "x": 82,
+      "y": 36,
+      "width": 34,
+      "height": 5,
+      "config": {
+        "tags": [
+          "journal"
+        ],
+        "content": "Accountability with a friend"
+      }
+    },
+    {
+      "id": "tyee-accountability",
+      "title": "tyee-accountability",
+      "type": "card",
+      "x": 82,
+      "y": 43,
+      "width": 34,
+      "height": 5,
+      "config": {
+        "tags": [
+          "data"
+        ],
+        "content": "Personal accountability data"
+      }
+    }
+  ],
+  "connections": [
+    {
+      "id": "c1",
+      "from": "ailo",
+      "to": "intima",
+      "label": "voice R&D?"
+    },
+    {
+      "id": "c2",
+      "from": "music-scraper",
+      "to": "karo",
+      "label": "tracks?"
+    }
+  ]
+}
