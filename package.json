@@ -1,0 +1,18 @@
+{
+  "name": "terminal-graph-blueprints",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "validate": "bun src/validate.ts",
+    "render": "bun src/render.ts",
+    "test": "bun test",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "ajv": "^8.20.0"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "typescript": "^7.0.2"
+  }
+}
